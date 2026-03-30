@@ -1,0 +1,21 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: LOCATION-SERVICE
+
+location:
+  api:
+    base-url: https://nominatim.openstreetmap.org
+    user-agent: travel-app
+    user-agent-header: User-Agent
+    endpoint: /search
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: localhost
+    prefer-ip-address: true

@@ -1,0 +1,19 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: WEATHER-SERVICE
+
+weather:
+  api:
+    base-url: https://api.open-meteo.com
+    endpoint: /v1/forecast
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
