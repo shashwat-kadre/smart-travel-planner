@@ -3,6 +3,7 @@ package com.travel.user.service;
 import static com.travel.common.CommonConstants.USER_NOT_FOUND;
 
 import com.travel.common.exception.UserNotFoundException;
+import com.travel.user.config.UserConfig;
 import com.travel.user.dto.UserDTO;
 import com.travel.user.entity.UserEntity;
 import com.travel.user.repository.UserRepository;
@@ -16,6 +17,13 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final UserConfig config;
+
+    @Override
+    public Boolean validateUser(String username, String password) {
+        return config.getUsername().equals(username)
+                && config.getPassword().equals(password);
+    }
 
     @Override
     public UserDTO createUser(UserDTO userDTO) {

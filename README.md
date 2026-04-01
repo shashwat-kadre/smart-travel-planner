@@ -159,7 +159,6 @@ Other services remain independent and loosely coupled.
 ##  Technologies Used
 
 * Spring Boot → Microservice development
-* Sprint Security → Securing the services
 * Spring Cloud Gateway → API Gateway
 * Eureka Server → Service Discovery
 * OpenFeign → Inter-service communication

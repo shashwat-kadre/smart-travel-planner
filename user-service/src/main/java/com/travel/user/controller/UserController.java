@@ -1,5 +1,6 @@
 package com.travel.user.controller;
 
+import com.travel.user.dto.AuthRequest;
 import com.travel.user.dto.UserDTO;
 import com.travel.user.service.UserService;
 import jakarta.validation.Valid;
@@ -20,6 +21,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
     private final UserService userService;
+
+    @PostMapping("/validate")
+    public ResponseEntity<Boolean> validateUser(@RequestBody AuthRequest request) {
+
+        log.info("Validate User API: /api/v1/users/validate");
+        boolean isValid = userService.validateUser(request.username(), request.password());
+        return ResponseEntity.ok(isValid);
+    }
 
     @PostMapping
     public ResponseEntity<UserDTO> createUser(

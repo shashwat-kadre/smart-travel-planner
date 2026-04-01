@@ -15,4 +15,11 @@ public interface UserService {
      * @return Fetches the user associated with the 'id'
      */
     UserDTO fetchUser(Long userId);
+
+    /**
+     * @param username username for the user
+     * @param password password for the user
+     * @return Validates if the user is authenticated or not
+     */
+    Boolean validateUser(String username, String password);
 }
