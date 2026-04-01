@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/v1/users/**
+
+        - id: trip-service
+          uri: lb://TRIP-SERVICE
+          predicates:
+            - Path=/api/v1/trips/**
+
+        - id: location-service
+          uri: lb://LOCATION-SERVICE
+          predicates:
+            - Path=/api/v1/locations/**
+
+        - id: weather-service
+          uri: lb://WEATHER-SERVICE
+          predicates:
+            - Path=/api/v1/weather/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
